@@ -1,0 +1,258 @@
+[gd_scene format=3 uid="uid://cfuidba4itdwb"]
+
+[ext_resource type="Script" uid="uid://dhi1yx0gq8okm" path="res://scripts/ui_controller.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://blwrsr5rs7s6l" path="res://scripts/shop_screen.gd" id="2_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://dt7e7l8vbu7vu" path="res://assets/bg_room_scene.png" id="2_lquwl"]
+[ext_resource type="Script" uid="uid://p3nxhesn8e1m" path="res://scripts/grow_screen.gd" id="3_lquwl"]
+[ext_resource type="Script" uid="uid://ce2l6nwu2bjjm" path="res://scripts/collection_screen.gd" id="4_7mycd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bvp3"]
+bg_color = Color(0.1764706, 0.101960786, 0.05490196, 1)
+border_color = Color(0.9098039, 0.65882355, 0.29803923, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lquwl"]
+bg_color = Color(0.23921569, 0.12156863, 0.16470589, 1)
+border_color = Color(0.76862746, 0.48235294, 0.5411765, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7mycd"]
+bg_color = Color(0.101960786, 0.1764706, 0.13333334, 1)
+border_color = Color(0.47843137, 0.72156864, 0.57254905, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_272bh"]
+bg_color = Color(0.1764706, 0.1254902, 0.039215688, 1)
+border_color = Color(0.9098039, 0.65882355, 0.29803923, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="MainUI" type="Control" unique_id=1225587913]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ig7tw")
+
+[node name="BgRoomScene" type="TextureRect" parent="." unique_id=1834363904]
+layout_mode = 0
+offset_left = -2.0
+offset_top = -109.0
+offset_right = 1406.0
+offset_bottom = 659.0
+texture = ExtResource("2_lquwl")
+
+[node name="RoomBackground" type="TextureRect" parent="." unique_id=998747408]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopScrim" type="ColorRect" parent="." unique_id=1131199645]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -528.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.69803923, 0.09803922, 0.05490196, 0.078431375)
+
+[node name="HeaderBar" type="HBoxContainer" parent="." unique_id=1150059585]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 31.0
+grow_horizontal = 2
+theme_override_constants/separation = 12
+
+[node name="UsernameLabel" type="Label" parent="HeaderBar" unique_id=894817825]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9019608, 0.78431374, 1)
+
+[node name="Spacer" type="Control" parent="HeaderBar" unique_id=30217907]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CoinBadge" type="PanelContainer" parent="HeaderBar" unique_id=1571580119]
+custom_minimum_size = Vector2(80, 25)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1bvp3")
+
+[node name="CoinRow" type="HBoxContainer" parent="HeaderBar/CoinBadge" unique_id=247518435]
+layout_mode = 2
+
+[node name="CoinIcon" type="Label" parent="HeaderBar/CoinBadge/CoinRow" unique_id=1332113414]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.65882355, 0.29803923, 1)
+theme_override_font_sizes/font_size = 21
+text = "✦"
+
+[node name="CoinsLabel" type="Label" parent="HeaderBar/CoinBadge/CoinRow" unique_id=432422577]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9019608, 0.78431374, 1)
+theme_override_font_sizes/font_size = 22
+text = "0"
+
+[node name="SettingsButton" type="Button" parent="HeaderBar" unique_id=1630211948]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.60784316, 0.52156866, 0.7529412, 1)
+text = "⚙"
+
+[node name="ScreenContainer" type="Control" parent="." unique_id=1268898268]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 70.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HomeScreen" type="Control" parent="ScreenContainer" unique_id=1224889460]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ShopScreen" type="Control" parent="ScreenContainer" unique_id=1903825610]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_1bvp3")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ScreenContainer/ShopScreen" unique_id=1789803828]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TierList" type="VBoxContainer" parent="ScreenContainer/ShopScreen/ScrollContainer" unique_id=2015193342]
+layout_mode = 2
+
+[node name="ErrorLabel" type="Label" parent="ScreenContainer/ShopScreen" unique_id=729018998]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="GrowScreen" type="Control" parent="ScreenContainer" unique_id=1464838297]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_lquwl")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ScreenContainer/GrowScreen" unique_id=229934115]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="KitList" type="VBoxContainer" parent="ScreenContainer/GrowScreen/ScrollContainer" unique_id=1939818517]
+layout_mode = 2
+
+[node name="EmptyLabel" type="Label" parent="ScreenContainer/GrowScreen" unique_id=630771301]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="HarvestDialog" type="ConfirmationDialog" parent="ScreenContainer/GrowScreen" unique_id=872726071]
+
+[node name="CollectionScreen" type="Control" parent="ScreenContainer" unique_id=406631444]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_7mycd")
+
+[node name="Header" type="HBoxContainer" parent="ScreenContainer/CollectionScreen" unique_id=401341369]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CountLabel" type="Label" parent="ScreenContainer/CollectionScreen/Header" unique_id=1063191381]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ScreenContainer/CollectionScreen" unique_id=260499720]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CrystalList" type="VBoxContainer" parent="ScreenContainer/CollectionScreen/ScrollContainer" unique_id=1459474495]
+layout_mode = 2
+
+[node name="EmptyLabel" type="Label" parent="ScreenContainer/CollectionScreen" unique_id=1091644650]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="CrystalContainer" type="Control" parent="." unique_id=101231931]
+anchors_preset = 0
+offset_right = 90.0
+offset_bottom = 90.0
+
+[node name="CrystalTexture" type="TextureRect" parent="CrystalContainer" unique_id=416956063]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GrowingLabel" type="Label" parent="CrystalContainer" unique_id=493434222]
+layout_mode = 0
+offset_top = 92.0
+offset_right = 90.0
+offset_bottom = 112.0
+theme_override_colors/font_color = Color(0.9607843, 0.9019608, 0.78431374, 1)
+
+[node name="BottomNav" type="VBoxContainer" parent="." unique_id=890125792]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -120.0
+offset_top = 190.0
+offset_right = -8.0
+offset_bottom = 360.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="ShopBtn" type="Button" parent="BottomNav" unique_id=1939378690]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76862746, 0.48235294, 0.5411765, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_lquwl")
+text = "⬡ SHOP"
+
+[node name="GrowBtn" type="Button" parent="BottomNav" unique_id=1791031078]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.47843137, 0.72156864, 0.57254905, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_7mycd")
+text = "✦ GROW"
+
+[node name="GemsBtn" type="Button" parent="BottomNav" unique_id=1590848868]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.65882355, 0.29803923, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_272bh")
+text = "◈ GEMS"
