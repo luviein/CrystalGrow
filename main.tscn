@@ -15,25 +15,24 @@ corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lquwl"]
-bg_color = Color(0.23921569, 0.12156863, 0.16470589, 1)
-border_color = Color(0.76862746, 0.48235294, 0.5411765, 1)
+bg_color = Color(0.298, 0.114, 0.584, 1)
+border_color = Color(0.486, 0.227, 0.929, 1)
 corner_radius_top_left = 12
 corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
-corner_detail = 12
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7mycd"]
-bg_color = Color(0.101960786, 0.1764706, 0.13333334, 1)
-border_color = Color(0.47843137, 0.72156864, 0.57254905, 1)
+bg_color = Color(0.471, 0.208, 0.059, 1)
+border_color = Color(0.851, 0.467, 0.024, 1)
 corner_radius_top_left = 12
 corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_272bh"]
-bg_color = Color(0.1764706, 0.1254902, 0.039215688, 1)
-border_color = Color(0.9098039, 0.65882355, 0.29803923, 1)
+bg_color = Color(0.024, 0.306, 0.231, 1)
+border_color = Color(0.020, 0.588, 0.412, 1)
 corner_radius_top_left = 12
 corner_radius_top_right = 12
 corner_radius_bottom_right = 12
@@ -111,6 +110,13 @@ theme_override_colors/font_color = Color(0.9607843, 0.9019608, 0.78431374, 1)
 theme_override_font_sizes/font_size = 22
 text = "0"
 
+[node name="AddFundsBtn" type="Button" parent="HeaderBar" unique_id=3400000001]
+custom_minimum_size = Vector2(35, 25)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.65882355, 0.29803923, 1)
+theme_override_font_sizes/font_size = 13
+text = "+1K"
+
 [node name="SettingsButton" type="Button" parent="HeaderBar" unique_id=1630211948]
 custom_minimum_size = Vector2(25, 25)
 layout_mode = 2
@@ -128,76 +134,262 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="HomeScreen" type="Control" parent="ScreenContainer" unique_id=1224889460]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="ShopScreen" type="Control" parent="ScreenContainer" unique_id=1903825610]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("2_1bvp3")
 
-[node name="ScrollContainer" type="ScrollContainer" parent="ScreenContainer/ShopScreen" unique_id=1789803828]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="BgOverlay" type="ColorRect" parent="ScreenContainer/ShopScreen" unique_id=3100000001]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.298, 0.114, 0.584, 0.88)
 
-[node name="TierList" type="VBoxContainer" parent="ScreenContainer/ShopScreen/ScrollContainer" unique_id=2015193342]
+[node name="TitleBar" type="HBoxContainer" parent="ScreenContainer/ShopScreen" unique_id=3100000002]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 16.0
+offset_right = -16.0
+offset_bottom = 76.0
+grow_horizontal = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="ScreenContainer/ShopScreen/TitleBar" unique_id=3100000003]
 layout_mode = 2
+theme_override_font_sizes/font_size = 52
+theme_override_colors/font_color = Color(0.867, 0.839, 0.996, 1)
+text = "Shop"
+
+[node name="Spacer" type="Control" parent="ScreenContainer/ShopScreen/TitleBar" unique_id=3100000004]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CloseBtn" type="Button" parent="ScreenContainer/ShopScreen/TitleBar" unique_id=3100000005]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.867, 0.839, 0.996, 1)
+text = "×"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ScreenContainer/ShopScreen" unique_id=1789803828]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 84.0
+offset_right = -132.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="TierList" type="GridContainer" parent="ScreenContainer/ShopScreen/ScrollContainer" unique_id=2015193342]
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
 
 [node name="ErrorLabel" type="Label" parent="ScreenContainer/ShopScreen" unique_id=729018998]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -36.0
+offset_right = -132.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.5, 0.5, 1)
+visible = false
 
 [node name="GrowScreen" type="Control" parent="ScreenContainer" unique_id=1464838297]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("3_lquwl")
 
-[node name="ScrollContainer" type="ScrollContainer" parent="ScreenContainer/GrowScreen" unique_id=229934115]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="BgOverlay" type="ColorRect" parent="ScreenContainer/GrowScreen" unique_id=3200000001]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.471, 0.208, 0.059, 0.88)
 
-[node name="KitList" type="VBoxContainer" parent="ScreenContainer/GrowScreen/ScrollContainer" unique_id=1939818517]
+[node name="TitleBar" type="HBoxContainer" parent="ScreenContainer/GrowScreen" unique_id=3200000002]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 16.0
+offset_right = -16.0
+offset_bottom = 76.0
+grow_horizontal = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="ScreenContainer/GrowScreen/TitleBar" unique_id=3200000003]
 layout_mode = 2
+theme_override_font_sizes/font_size = 52
+theme_override_colors/font_color = Color(0.992, 0.906, 0.541, 1)
+text = "Grow"
+
+[node name="Spacer" type="Control" parent="ScreenContainer/GrowScreen/TitleBar" unique_id=3200000004]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CloseBtn" type="Button" parent="ScreenContainer/GrowScreen/TitleBar" unique_id=3200000005]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.992, 0.906, 0.541, 1)
+text = "×"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ScreenContainer/GrowScreen" unique_id=229934115]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 84.0
+offset_right = -132.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="KitList" type="GridContainer" parent="ScreenContainer/GrowScreen/ScrollContainer" unique_id=1939818517]
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
 
 [node name="EmptyLabel" type="Label" parent="ScreenContainer/GrowScreen" unique_id=630771301]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = -16.0
+offset_right = 140.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.992, 0.906, 0.541, 1)
+text = "No active kits. Buy one in the Shop!"
+horizontal_alignment = 1
 
 [node name="HarvestDialog" type="ConfirmationDialog" parent="ScreenContainer/GrowScreen" unique_id=872726071]
 
 [node name="CollectionScreen" type="Control" parent="ScreenContainer" unique_id=406631444]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("4_7mycd")
 
+[node name="BgOverlay" type="ColorRect" parent="ScreenContainer/CollectionScreen" unique_id=3300000001]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.024, 0.306, 0.231, 0.88)
+
 [node name="Header" type="HBoxContainer" parent="ScreenContainer/CollectionScreen" unique_id=401341369]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 16.0
+offset_right = -16.0
+offset_bottom = 76.0
+grow_horizontal = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="ScreenContainer/CollectionScreen/Header" unique_id=3300000002]
+layout_mode = 2
+theme_override_font_sizes/font_size = 52
+theme_override_colors/font_color = Color(0.655, 0.953, 0.816, 1)
+text = "Gems"
 
 [node name="CountLabel" type="Label" parent="ScreenContainer/CollectionScreen/Header" unique_id=1063191381]
 layout_mode = 2
+size_flags_vertical = 6
+theme_override_colors/font_color = Color(0.655, 0.953, 0.816, 0.7)
+theme_override_font_sizes/font_size = 15
+text = "0 crystals"
+
+[node name="Spacer" type="Control" parent="ScreenContainer/CollectionScreen/Header" unique_id=3300000004]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CloseBtn" type="Button" parent="ScreenContainer/CollectionScreen/Header" unique_id=3300000005]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.655, 0.953, 0.816, 1)
+text = "×"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="ScreenContainer/CollectionScreen" unique_id=260499720]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 84.0
+offset_right = -132.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="CrystalList" type="VBoxContainer" parent="ScreenContainer/CollectionScreen/ScrollContainer" unique_id=1459474495]
+[node name="CrystalList" type="GridContainer" parent="ScreenContainer/CollectionScreen/ScrollContainer" unique_id=1459474495]
 layout_mode = 2
+columns = 4
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
 
 [node name="EmptyLabel" type="Label" parent="ScreenContainer/CollectionScreen" unique_id=1091644650]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -16.0
+offset_right = 120.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.655, 0.953, 0.816, 1)
+text = "Your collection is empty."
+horizontal_alignment = 1
 
 [node name="CrystalContainer" type="Control" parent="." unique_id=101231931]
 anchors_preset = 0
@@ -231,7 +423,7 @@ anchor_right = 1.0
 offset_left = -120.0
 offset_top = 190.0
 offset_right = -8.0
-offset_bottom = 360.0
+offset_bottom = 406.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_override_constants/separation = 8
@@ -239,20 +431,20 @@ theme_override_constants/separation = 8
 [node name="ShopBtn" type="Button" parent="BottomNav" unique_id=1939378690]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.76862746, 0.48235294, 0.5411765, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_lquwl")
-text = "⬡ SHOP"
+text = "Shop"
 
 [node name="GrowBtn" type="Button" parent="BottomNav" unique_id=1791031078]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.47843137, 0.72156864, 0.57254905, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_7mycd")
-text = "✦ GROW"
+text = "Grow"
 
 [node name="GemsBtn" type="Button" parent="BottomNav" unique_id=1590848868]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.9098039, 0.65882355, 0.29803923, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_272bh")
-text = "◈ GEMS"
+text = "Gems"
