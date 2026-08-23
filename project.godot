@@ -20,6 +20,10 @@ config/icon="res://icon.svg"
 CrystalData="*uid://j7xem5dddquh"
 GameState="*uid://yaxt0sqe87b1"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/NotificationSchedulerPlugin/plugin.cfg")
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
