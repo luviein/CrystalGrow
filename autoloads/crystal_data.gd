@@ -85,10 +85,12 @@ func roll_crystal(tier_key: String) -> Dictionary:
 	}
 
 func tier_display_name(tier_key: String) -> String:
-	return TIERS.get(tier_key, {}).get("display_name", tier_key)
+	var tier: Dictionary = TIERS.get(tier_key, {})
+	return tier.get("display_name", tier_key)
 
 func tier_color(tier_key: String) -> Color:
-	return TIERS.get(tier_key, {}).get("color", Color.WHITE)
+	var tier: Dictionary = TIERS.get(tier_key, {})
+	return tier.get("color", Color.WHITE)
 
 func tier_keys() -> Array:
 	return TIERS.keys()
